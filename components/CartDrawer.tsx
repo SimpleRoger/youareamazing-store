@@ -6,6 +6,8 @@ import { useState, useEffect } from "react";
 import { useCart } from "@/context/CartContext";
 import { X, Minus, Plus } from "./Icons";
 import type { CartItem } from "@/types/shopify";
+import CartOffers from "./CartOffers";
+import CartSuggestions from "./CartSuggestions";
 
 const DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN!;
 const TOKEN  = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN!;
@@ -160,6 +162,13 @@ export default function CartDrawer() {
           </button>
         </div>
 
+        {items.length > 0 && (
+          <CartOffers
+            itemCount={itemCount}
+            subtotal={items.reduce((s, i) => s + parseFloat(i.price.amount) * i.quantity, 0)}
+          />
+        )}
+
         {/* Items */}
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {items.length === 0 ? (
@@ -237,6 +246,7 @@ export default function CartDrawer() {
               })}
             </ul>
           )}
+          {items.length > 0 && <CartSuggestions items={items} onNavigate={closeCart} />}
         </div>
 
         {/* Footer */}

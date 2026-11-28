@@ -9,6 +9,7 @@ import {
   ReactNode,
 } from "react";
 import type { CartItem, MoneyV2 } from "@/types/shopify";
+import { trackPixel, numericId } from "@/lib/metaPixel";
 
 interface CartContextValue {
   items: CartItem[];
@@ -52,6 +53,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items]);
 
   const addItem = useCallback((newItem: CartItem) => {
+    trackPixel("AddToCart", {
+      content_ids: [numericId(newItem.variantId)],
+      content_name: newItem.title,
+      content_type: "product",
+      value: parseFloat(newItem.price.amount) * newItem.quantity,
+      currency: newItem.price.currencyCode,
+    });
     setItems((prev) => {
       const existing = prev.find((i) => i.variantId === newItem.variantId);
       if (existing) {
@@ -88,6 +96,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const proceedToCheckout = useCallback(async () => {
     if (items.length === 0) return;
+    trackPixel("InitiateCheckout", {
+      content_ids: items.map(i => numericId(i.variantId)),
+      content_type: "product",
+      num_items: items.reduce((n, i) => n + i.quantity, 0),
+      value: items.reduce((s, i) => s + parseFloat(i.price.amount) * i.quantity, 0),
+      currency: items[0].price.currencyCode,
+    });
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",

@@ -1,15 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import { subscribe } from "@/lib/subscribe";
 
 export default function WaitlistPage() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email) return;
-    setSubmitted(true);
+    setSending(true);
+    setError("");
+    try {
+      await subscribe(email, "waitlist");
+      setSubmitted(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -33,12 +45,14 @@ export default function WaitlistPage() {
           />
           <button
             type="submit"
-            className="border border-black px-4 py-2 text-[11px] uppercase tracking-wider font-medium hover:bg-black hover:text-white transition-colors"
+            disabled={sending}
+            className="border border-black px-4 py-2 text-[11px] uppercase tracking-wider font-medium hover:bg-black hover:text-white transition-colors disabled:opacity-50"
           >
-            Join
+            {sending ? "…" : "Join"}
           </button>
         </form>
       )}
+      {error && <p className="text-[11px] text-red-600 mt-3">{error}</p>}
     </div>
   );
 }

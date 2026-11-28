@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { trackPixel, numericId } from "@/lib/metaPixel";
 import SizeGuideModal, { detectCategory } from "@/components/SizeGuideModal";
 import { useCart } from "@/context/CartContext";
 import type { ShopifyProduct, ShopifyVariant } from "@/types/shopify";
@@ -27,6 +28,16 @@ export default function AddToCart({ product }: AddToCartProps) {
   const [isPending, startTransition] = useTransition();
   const [added, setAdded] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+
+  useEffect(() => {
+    trackPixel("ViewContent", {
+      content_ids: [numericId(product.id)],
+      content_name: product.title,
+      content_type: "product_group",
+      value: parseFloat(product.priceRange.minVariantPrice.amount),
+      currency: product.priceRange.minVariantPrice.currencyCode,
+    });
+  }, [product.id, product.title, product.priceRange.minVariantPrice.amount, product.priceRange.minVariantPrice.currencyCode]);
 
   // Default to the variant whose image matches the first product image,
   // so the selected options always reflect what's actually shown on load.
