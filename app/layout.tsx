@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import AnnouncementBar from "@/components/AnnouncementBar";
@@ -8,6 +7,7 @@ import Header from "@/components/Header";
 import CartDrawer from "@/components/CartDrawer";
 import MetaPixel from "@/components/MetaPixel";
 import EmailSignup from "@/components/EmailSignup";
+import ChatWidget from "@/components/ChatWidget";
 
 const SITE_URL = "https://youareamazing.lol";
 const SITE_NAME = "You Are Amazing";
@@ -48,12 +48,9 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <CartDrawer />
           <EmailSignup />
+          <ChatWidget />
         </CartProvider>
         <MetaPixel />
-        <Script
-          src="//code.tidio.co/ztp8w47ozciitu3c3qz4gezsxk6txe5g.js"
-          strategy="lazyOnload"
-        />
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { shopifyAdmin } from "@/lib/shopifyAdmin";
+import { isValidEmail } from "@/lib/chat";
 
 // Saves an email as a Shopify customer subscribed to email marketing, then returns the
 // welcome discount code. Needs the Admin app to have read_customers + write_customers.
@@ -7,8 +8,6 @@ import { shopifyAdmin } from "@/lib/shopifyAdmin";
 
 const WELCOME_DISCOUNT_CODE = process.env.WELCOME_DISCOUNT_CODE ?? "";
 const ALLOWED_SOURCES = ["popup", "waitlist"] as const;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const MAX_EMAIL_LENGTH = 254;
 
 const SUBSCRIBED = {
   marketingState: "SUBSCRIBED",
@@ -22,7 +21,7 @@ export async function POST(req: Request) {
   const email = String(body.email ?? "").trim().toLowerCase();
   const source = ALLOWED_SOURCES.find(s => s === body.source) ?? "popup";
 
-  if (!email || email.length > MAX_EMAIL_LENGTH || !EMAIL_RE.test(email)) {
+  if (!isValidEmail(email)) {
     return NextResponse.json({ error: "Please enter a valid email" }, { status: 400 });
   }
 
