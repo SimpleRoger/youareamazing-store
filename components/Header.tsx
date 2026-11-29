@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { label: "hats", href: "/collections/hats" },
   { label: "bags", href: "/collections/bags" },
   { label: "waitlist", href: "/waitlist" },
+  { label: "support", href: "/support" },
 ];
 
 export default function Header() {

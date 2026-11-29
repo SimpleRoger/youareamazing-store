@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { X } from "./Icons";
-import { ORDER_STATUS_TEXT, MAX_MESSAGE_LENGTH, type OrderStatusResult } from "@/lib/chat";
+import { ORDER_STATUS_TEXT, MAX_MESSAGE_LENGTH, OPEN_CHAT_EVENT, type ChatEntryView, type OrderStatusResult } from "@/lib/chat";
 
 type View = "home" | "track" | "message" | "sent";
 
@@ -43,6 +43,19 @@ export default function ChatWidget() {
     setError("");
     setOrder(null);
   }
+
+  // Let other parts of the site (e.g. /support) open the chat on a specific screen.
+  useEffect(() => {
+    function onOpen(e: Event) {
+      const view = (e as CustomEvent<{ view: ChatEntryView }>).detail?.view ?? "home";
+      setView(view);
+      setError("");
+      setOrder(null);
+      setOpen(true);
+    }
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
+  }, []);
 
   async function lookup(e: React.FormEvent) {
     e.preventDefault();

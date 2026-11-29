@@ -1,5 +1,13 @@
 // Shared constants/types for the site chat widget and its API routes.
 
+// Fired on window to open the chat widget from anywhere: detail = { view: "track" | "message" }.
+export const OPEN_CHAT_EVENT = "yaa:open-chat";
+export type ChatEntryView = "track" | "message";
+
+export function openChat(view: ChatEntryView) {
+  window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT, { detail: { view } }));
+}
+
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const MAX_EMAIL_LENGTH = 254;
 export const MAX_MESSAGE_LENGTH = 2000;
