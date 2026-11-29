@@ -10,5 +10,6 @@ export const DELIVERY_ESTIMATES = [
   { region: "International", estimate: "about 2–3 weeks after posting", cost: "Calculated at checkout" },
 ] as const;
 
+// Exchanges only (no change-of-mind refunds); faulty/wrong items are refunded or replaced at our cost.
 export const RETURN_WINDOW_DAYS = 14;
 export const SUPPORT_EMAIL = "support@youareamazing.lol";

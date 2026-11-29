@@ -5,7 +5,7 @@ import { DISPATCH_TIME, DELIVERY_ESTIMATES, RETURN_WINDOW_DAYS, SUPPORT_EMAIL } 
 
 export const metadata: Metadata = {
   title: "Support — You Are Amazing",
-  description: "Order tracking, shipping, returns and contact for You Are Amazing.",
+  description: "Order tracking, shipping, exchanges and contact for You Are Amazing.",
 };
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -30,7 +30,7 @@ export default function SupportPage() {
 
       <nav className="flex flex-wrap gap-x-5 gap-y-2 text-[11px] uppercase tracking-widest text-gray-500 mb-2">
         <a href="#shipping" className="hover:text-black">Shipping</a>
-        <a href="#returns" className="hover:text-black">Returns</a>
+        <a href="#returns" className="hover:text-black">Exchanges</a>
         <a href="#faulty" className="hover:text-black">Faulty items</a>
         <a href="#sizing" className="hover:text-black">Sizing</a>
         <a href="#contact" className="hover:text-black">Contact</a>
@@ -58,15 +58,16 @@ export default function SupportPage() {
         </p>
       </Section>
 
-      <Section id="returns" title="Returns & exchanges">
-        <p>Changed your mind or need a different size? You can return or exchange within <strong>{RETURN_WINDOW_DAYS} days of delivery</strong>.</p>
+      <Section id="returns" title="Exchanges">
+        <p>Wrong size, or want something else? You can exchange within <strong>{RETURN_WINDOW_DAYS} days of delivery</strong> for a different size or another item.</p>
         <ul className="list-disc pl-5 space-y-1">
           <li>Items must be unworn, unwashed and have their tags attached.</li>
-          <li>Return postage is paid by the customer. We recommend a tracked service.</li>
-          <li>Refunds go back to your original payment method once we receive and check the item. Original shipping isn&apos;t refunded.</li>
-          <li>Underwear can&apos;t be returned for hygiene reasons unless it&apos;s faulty.</li>
+          <li>You cover postage to send it back (we recommend a tracked service) — we&apos;ll post your exchange to you for free.</li>
+          <li>Swapping to a pricier item? Just pay the difference.</li>
+          <li>We don&apos;t offer refunds for change of mind.</li>
+          <li>Underwear can&apos;t be exchanged for hygiene reasons unless it&apos;s faulty.</li>
         </ul>
-        <p>To start a return, <strong>message us with your order number</strong> and we&apos;ll send the return address.</p>
+        <p>To start an exchange, <strong>message us with your order number</strong> and what you&apos;d like instead, and we&apos;ll send the return address.</p>
       </Section>
 
       <Section id="faulty" title="Faulty or wrong items">
