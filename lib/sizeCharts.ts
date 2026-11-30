@@ -65,15 +65,16 @@ export const PRODUCT_SIZE_CHARTS: Record<string, readonly SizeChart[]> = {
   "china-pants": [WIDE_LEG_PANTS],
   "4you-pants-w-you-are-amazing-boxers": [
     {
-      // Manufacturer chart (inches → cm): sizes 1/2/3 = waist 26–28 / 30–32 / 34–36 in;
-      // rise 23.5 in, inseam 23.5 in, leg opening 26 in for every size.
+      // Waist + leg opening from the manufacturer chart (inches → cm; sizes 1/2/3 = waist
+      // 26–28 / 30–32 / 34–36 in, leg opening 26 in). Its rise/inseam (23.5 in) look like a copy
+      // error for long pants, so length comes from the Shopify description instead.
       whenOption: { name: "Fit", value: "Extra Extra Baggy" },
       note: "Extra Extra Baggy fit. Waist shows the waist sizes each size fits.",
-      fields: ["waist", "rise", "inseam", "legOpening"],
+      fields: ["waist", "legOpening", "length"],
       sizes: {
-        S: { waist: [66, 71], rise: 60, inseam: 60, legOpening: 66 },
-        M: { waist: [76, 81], rise: 60, inseam: 60, legOpening: 66 },
-        L: { waist: [86, 91], rise: 60, inseam: 60, legOpening: 66 },
+        S: { waist: [66, 71], legOpening: 66, length: 108 },
+        M: { waist: [76, 81], legOpening: 66, length: 110 },
+        L: { waist: [86, 91], legOpening: 66, length: 112 },
       },
     },
     {
