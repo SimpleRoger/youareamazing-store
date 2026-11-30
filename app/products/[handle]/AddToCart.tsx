@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { trackPixel, numericId } from "@/lib/metaPixel";
 import SizeGuideModal, { detectCategory } from "@/components/SizeGuideModal";
+import { chartFor } from "@/lib/sizeCharts";
 import { useCart } from "@/context/CartContext";
 import type { ShopifyProduct, ShopifyVariant } from "@/types/shopify";
 
@@ -97,6 +98,7 @@ export default function AddToCart({ product }: AddToCartProps) {
         onClose={() => setSizeGuideOpen(false)}
         defaultSize={currentSize}
         productCategory={detectCategory(product.handle, product.tags)}
+        chart={chartFor(product.handle, selections)}
       />
 
       {product.options.map(option => {

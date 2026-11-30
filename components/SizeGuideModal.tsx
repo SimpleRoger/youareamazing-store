@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { CHART_FIELD_LABELS, SIZE_KEYS, toSizeKey, type ChartField, type Measure, type SizeChart } from "@/lib/sizeCharts";
+import { SUPPORT_EMAIL } from "@/lib/policies";
 
 // ── Product categories ────────────────────────────────────────────────────────
 
@@ -8,7 +10,7 @@ export type ProductCategory = "tops" | "bottoms" | "hats" | "underwear" | "outer
 
 export function detectCategory(handle: string, tags: string[]): ProductCategory {
   const all = [handle, ...tags].join(" ").toLowerCase();
-  if (/pant|short|jogger|trouser|bottom/.test(all)) return "bottoms";
+  if (/pant|short|jogger|trouser|bottom|jean|denim/.test(all)) return "bottoms";
   if (/hat|cap|beanie|bucket/.test(all)) return "hats";
   if (/underwear|boxer|brief|trunk/.test(all)) return "underwear";
   if (/jacket|coat|hoodie|zip.?up|cardigan|blazer|outerwear|puffer|windbreaker|fur/.test(all)) return "outerwear";
@@ -22,7 +24,7 @@ type BottomsKey   = "waist" | "hip" | "inseam" | "length";
 type HatsKey      = "circumference";
 type UnderwearKey = "waist" | "hip";
 
-type MeasurementKey = TopsKey | BottomsKey | HatsKey | UnderwearKey;
+type MeasurementKey = TopsKey | BottomsKey | HatsKey | UnderwearKey | ChartField;
 
 const TOPS_CM: Record<string, Record<TopsKey, number>> = {
   S:  { chest: 92,  length: 68, shoulder: 42, sleeve: 60 },
@@ -108,6 +110,13 @@ const SIZES = ["S","M","L","XL"];
 
 function cm2in(v: number) { return (v / 2.54).toFixed(1); }
 
+/** Formats a cm value or [min, max] range in the chosen unit. */
+function formatMeasure(v: Measure, unit: "cm" | "in", cmSuffix = " cm") {
+  const one = (n: number) => unit === "cm" ? `${n}` : cm2in(n);
+  const body = typeof v === "number" ? one(v) : `${one(v[0])}–${one(v[1])}`;
+  return unit === "cm" ? `${body}${cmSuffix}` : `${body}"`;
+}
+
 // ── Diagrams ──────────────────────────────────────────────────────────────────
 
 function TopsDiagram({ size, unit, hovered, setHovered }: DiagramProps) {
@@ -160,9 +169,9 @@ function TopsDiagram({ size, unit, hovered, setHovered }: DiagramProps) {
   );
 }
 
-function BottomsDiagram({ size, unit, hovered, setHovered }: DiagramProps) {
-  const m = BOTTOMS_CM[size] ?? BOTTOMS_CM["M"];
-  const fmt = (v: number) => unit === "cm" ? `${v} CM` : `${cm2in(v)}"`;
+function BottomsDiagram({ size, unit, hovered, setHovered, measurements }: DiagramProps) {
+  const m: Partial<Record<BottomsKey, Measure>> = measurements ?? BOTTOMS_CM[size] ?? BOTTOMS_CM["M"];
+  const fmt = (v: Measure | undefined) => v === undefined ? "" : formatMeasure(v, unit, " CM");
   const col = (k: MeasurementKey) => hovered === k ? "#000" : "#999";
   const w   = (k: MeasurementKey) => hovered === k ? 1.5 : 1;
 
@@ -174,40 +183,44 @@ function BottomsDiagram({ size, unit, hovered, setHovered }: DiagramProps) {
           stroke="#ccc" strokeWidth="1.5" fill="white" />
 
         {/* WAIST */}
+        {m.waist !== undefined && (
         <g className="cursor-pointer" onMouseEnter={() => setHovered("waist")} onMouseLeave={() => setHovered(null)}>
           <line x1="72" y1="22" x2="228" y2="22" stroke={col("waist")} strokeWidth={w("waist")} markerEnd="url(#arrb)" markerStart="url(#arrb)" />
           <rect x="102" y="10" width="96" height="16" fill="white" />
           <text x="150" y="21" textAnchor="middle" fontSize="9" fill={col("waist")} fontFamily="sans-serif" fontWeight={hovered==="waist" ? "600" : "400"}>
             WAIST {hovered==="waist" ? `· ${fmt(m.waist)}` : "?"}
           </text>
-        </g>
+        </g>)}
 
         {/* HIP */}
+        {m.hip !== undefined && (
         <g className="cursor-pointer" onMouseEnter={() => setHovered("hip")} onMouseLeave={() => setHovered(null)}>
           <line x1="48" y1="115" x2="252" y2="115" stroke={col("hip")} strokeWidth={w("hip")} markerEnd="url(#arrb)" markerStart="url(#arrb)" />
           <rect x="102" y="103" width="96" height="16" fill="white" />
           <text x="150" y="114" textAnchor="middle" fontSize="9" fill={col("hip")} fontFamily="sans-serif" fontWeight={hovered==="hip" ? "600" : "400"}>
             HIP {hovered==="hip" ? `· ${fmt(m.hip)}` : "?"}
           </text>
-        </g>
+        </g>)}
 
         {/* INSEAM — dashed from crotch to hem between legs */}
+        {m.inseam !== undefined && (
         <g className="cursor-pointer" onMouseEnter={() => setHovered("inseam")} onMouseLeave={() => setHovered(null)}>
           <line x1="150" y1="174" x2="150" y2="295" stroke={col("inseam")} strokeWidth={w("inseam")} markerEnd="url(#arrb)" markerStart="url(#arrb)" strokeDasharray="4 2" />
           <rect x="108" y="218" width="84" height="16" fill="white" />
           <text x="150" y="229" textAnchor="middle" fontSize="9" fill={col("inseam")} fontFamily="sans-serif" fontWeight={hovered==="inseam" ? "600" : "400"}>
             INSEAM {hovered==="inseam" ? `· ${fmt(m.inseam)}` : "?"}
           </text>
-        </g>
+        </g>)}
 
         {/* LENGTH */}
+        {m.length !== undefined && (
         <g className="cursor-pointer" onMouseEnter={() => setHovered("length")} onMouseLeave={() => setHovered(null)}>
           <line x1="25" y1="22" x2="25" y2="295" stroke={col("length")} strokeWidth={w("length")} markerEnd="url(#arrb)" markerStart="url(#arrb)" />
           <rect x="0" y="148" width="50" height="16" fill="white" />
           <text x="25" y="159" textAnchor="middle" fontSize="9" fill={col("length")} fontFamily="sans-serif" fontWeight={hovered==="length" ? "600" : "400"}>
             {hovered==="length" ? fmt(m.length) : "LENGTH ?"}
           </text>
-        </g>
+        </g>)}
 
         <defs>
           <marker id="arrb" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
@@ -369,6 +382,8 @@ interface DiagramProps {
   unit: "cm" | "in";
   hovered: MeasurementKey | null;
   setHovered: (k: MeasurementKey | null) => void;
+  /** Real measurements for this product + size (overrides the generic chart). */
+  measurements?: Partial<Record<ChartField, Measure>>;
 }
 
 // ── Per-category measurement card config ──────────────────────────────────────
@@ -388,19 +403,23 @@ interface Props {
   onClose: () => void;
   defaultSize?: string;
   productCategory?: ProductCategory;
+  /** Product-specific chart; when set it replaces the generic category chart. */
+  chart?: SizeChart;
 }
 
-export default function SizeGuideModal({ open, onClose, defaultSize = "M", productCategory = "tops" }: Props) {
+export default function SizeGuideModal({ open, onClose, defaultSize = "M", productCategory = "tops", chart }: Props) {
+  const sizes: string[] = chart ? SIZE_KEYS.filter(s => chart.sizes[s]) : SIZES;
+  const initialSize = (() => { const k = toSizeKey(defaultSize) ?? "M"; return sizes.includes(k) ? k : sizes[0]; })();
   const [unit, setUnit] = useState<"cm" | "in">("cm");
-  const [size, setSize] = useState(defaultSize);
+  const [size, setSize] = useState(initialSize);
   const [hovered, setHovered] = useState<MeasurementKey | null>(null);
-  const [tab, setTab] = useState<"conversion" | "body">("conversion");
+  const [tab, setTab] = useState<"conversion" | "body">(chart ? "body" : "conversion");
   const [fpBrand, setFpBrand] = useState("");
   const [fpSize, setFpSize] = useState("");
   const [fpResult, setFpResult] = useState("");
   const overlayRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { setSize(defaultSize); }, [defaultSize]);
+  useEffect(() => { setSize(initialSize); }, [initialSize]);
   useEffect(() => { setHovered(null); }, [productCategory]);
 
   useEffect(() => {
@@ -417,9 +436,12 @@ export default function SizeGuideModal({ open, onClose, defaultSize = "M", produ
 
   if (!open) return null;
 
-  const { keys, data } = CATEGORY_FIELDS[productCategory];
-  const m = data[size] ?? data["M"];
-  const fmt = (v: number) => unit === "cm" ? `${v} cm` : `${cm2in(v)}"`;
+  const generic = CATEGORY_FIELDS[productCategory];
+  const keys: readonly MeasurementKey[] = chart?.fields ?? generic.keys;
+  const data = (chart?.sizes ?? generic.data) as Record<string, Partial<Record<MeasurementKey, Measure>>>;
+  const m = data[size] ?? data[sizes[0]] ?? {};
+  const fmt = (v: Measure | undefined) => v === undefined ? "—" : formatMeasure(v, unit);
+  const label = (k: MeasurementKey) => CHART_FIELD_LABELS[k as ChartField] ?? k;
   const convRows = SIZE_CONV[productCategory];
 
   return (
@@ -441,7 +463,7 @@ export default function SizeGuideModal({ open, onClose, defaultSize = "M", produ
           {/* Left: Diagram */}
           <div>
             <div className="flex gap-2 mb-4">
-              {SIZES.map(s => (
+              {sizes.map(s => (
                 <button
                   key={s}
                   onClick={() => setSize(s)}
@@ -454,7 +476,7 @@ export default function SizeGuideModal({ open, onClose, defaultSize = "M", produ
 
             {productCategory === "tops"      && <TopsDiagram      size={size} unit={unit} hovered={hovered} setHovered={setHovered} />}
             {productCategory === "outerwear" && <OuterwearDiagram size={size} unit={unit} hovered={hovered} setHovered={setHovered} />}
-            {productCategory === "bottoms"   && <BottomsDiagram   size={size} unit={unit} hovered={hovered} setHovered={setHovered} />}
+            {productCategory === "bottoms"   && <BottomsDiagram   size={size} unit={unit} hovered={hovered} setHovered={setHovered} measurements={chart ? m : undefined} />}
             {productCategory === "hats"      && <HatsDiagram      size={size} unit={unit} hovered={hovered} setHovered={setHovered} />}
             {productCategory === "underwear" && <UnderwearDiagram size={size} unit={unit} hovered={hovered} setHovered={setHovered} />}
 
@@ -467,8 +489,8 @@ export default function SizeGuideModal({ open, onClose, defaultSize = "M", produ
                   onMouseLeave={() => setHovered(null)}
                   className={`border px-3 py-2 cursor-default transition-colors ${hovered === k ? "border-black" : "border-gray-100"}`}
                 >
-                  <p className="text-[9px] uppercase tracking-widest text-gray-400">{k}</p>
-                  <p className="text-[13px] font-medium mt-0.5">{fmt((m as Record<string, number>)[k])}</p>
+                  <p className="text-[9px] uppercase tracking-widest text-gray-400">{label(k)}</p>
+                  <p className="text-[13px] font-medium mt-0.5">{fmt(m[k])}</p>
                 </div>
               ))}
             </div>
@@ -525,11 +547,12 @@ export default function SizeGuideModal({ open, onClose, defaultSize = "M", produ
 
             {tab === "body" && (
               <div className="overflow-x-auto">
+                {chart?.note && <p className="text-[11px] text-gray-500 mb-2">{chart.note}</p>}
                 <table className="w-full text-[11px] border-collapse">
                   <thead>
                     <tr>
                       <td className="py-1.5 pr-3 text-gray-400 w-24" />
-                      {SIZES.map(s => (
+                      {sizes.map(s => (
                         <td key={s} className={`py-1.5 px-2 text-center font-medium ${s === size ? "text-black" : "text-gray-400"}`}>{s}</td>
                       ))}
                     </tr>
@@ -537,12 +560,12 @@ export default function SizeGuideModal({ open, onClose, defaultSize = "M", produ
                   <tbody>
                     {keys.map(k => (
                       <tr key={k} className="border-t border-gray-50">
-                        <td className="py-2 pr-3 text-gray-500 text-[10px] uppercase tracking-wider">{k}</td>
-                        {SIZES.map(s => {
-                          const val = (data[s] as Record<string, number>)?.[k];
+                        <td className="py-2 pr-3 text-gray-500 text-[10px] uppercase tracking-wider whitespace-nowrap">{label(k)}</td>
+                        {sizes.map(s => {
+                          const val = data[s]?.[k];
                           return (
                             <td key={s} className={`py-2 px-2 text-center ${s === size ? "font-semibold text-black" : "text-gray-600"}`}>
-                              {val ? fmt(val) : "—"}
+                              {fmt(val)}
                             </td>
                           );
                         })}
@@ -596,10 +619,7 @@ export default function SizeGuideModal({ open, onClose, defaultSize = "M", produ
             {/* Still unsure */}
             <div className="mt-6 border-t border-gray-100 pt-5 space-y-2">
               <p className="text-[10px] font-bold uppercase tracking-widest">Still unsure about your size?</p>
-              <a href="/size-guide" className="block text-[11px] text-gray-500 hover:text-black transition-colors underline underline-offset-2">
-                See full size chart
-              </a>
-              <a href="mailto:hello@youareamazing.lol" className="block text-[11px] text-gray-500 hover:text-black transition-colors underline underline-offset-2">
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="block text-[11px] text-gray-500 hover:text-black transition-colors underline underline-offset-2">
                 Contact us
               </a>
             </div>
