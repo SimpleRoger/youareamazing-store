@@ -2,11 +2,8 @@ import { NextResponse } from "next/server";
 import { shopifyAdmin } from "@/lib/shopifyAdmin";
 import { isValidEmail } from "@/lib/chat";
 
-// Saves an email as a Shopify customer subscribed to email marketing, then returns the
-// welcome discount code. Needs the Admin app to have read_customers + write_customers.
-// WELCOME_DISCOUNT_CODE must exist in Shopify admin → Discounts (e.g. 10% off, once per customer).
-
-const WELCOME_DISCOUNT_CODE = process.env.WELCOME_DISCOUNT_CODE ?? "";
+// Saves an email as a Shopify customer subscribed to email marketing (no discount code; the brand
+// doesn't do discount sign-ups). Needs the Admin app to have read_customers + write_customers.
 const ALLOWED_SOURCES = ["popup", "waitlist"] as const;
 
 const SUBSCRIBED = {
@@ -50,7 +47,7 @@ export async function POST(req: Request) {
       );
     }
 
-    return NextResponse.json({ ok: true, code: source === "popup" ? WELCOME_DISCOUNT_CODE || null : null });
+    return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("subscribe:", e);
     return NextResponse.json({ error: "Couldn't sign you up — please try again" }, { status: 500 });
