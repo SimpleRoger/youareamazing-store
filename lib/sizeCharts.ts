@@ -66,15 +66,16 @@ export const PRODUCT_SIZE_CHARTS: Record<string, readonly SizeChart[]> = {
   "4you-pants-w-you-are-amazing-boxers": [
     {
       // Waist + leg opening from the manufacturer chart (inches → cm; sizes 1/2/3 = waist
-      // 26–28 / 30–32 / 34–36 in, leg opening 26 in). Its rise/inseam (23.5 in) look like a copy
-      // error for long pants, so length comes from the Shopify description instead.
+      // 26–28 / 30–32 / 34–36 in, leg opening 26 in). Its rise/inseam (23.5 in) were a copy error;
+      // rise 11.5 in + inseam 31.5 in come from YORI's sweatpant chart (sums to the ~110 cm length).
+      // Length from the Shopify description.
       whenOption: { name: "Fit", value: "Extra Extra Baggy" },
       note: "Extra Extra Baggy fit. Waist shows the waist sizes each size fits.",
-      fields: ["waist", "legOpening", "length"],
+      fields: ["waist", "rise", "inseam", "legOpening", "length"],
       sizes: {
-        S: { waist: [66, 71], legOpening: 66, length: 108 },
-        M: { waist: [76, 81], legOpening: 66, length: 110 },
-        L: { waist: [86, 91], legOpening: 66, length: 112 },
+        S: { waist: [66, 71], rise: 29, inseam: 80, legOpening: 66, length: 108 },
+        M: { waist: [76, 81], rise: 29, inseam: 80, legOpening: 66, length: 110 },
+        L: { waist: [86, 91], rise: 29, inseam: 80, legOpening: 66, length: 112 },
       },
     },
     {
