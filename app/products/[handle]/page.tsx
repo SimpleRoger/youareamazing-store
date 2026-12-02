@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getProductByHandle, formatPrice } from "@/lib/shopify";
 import AddToCart from "./AddToCart";
 import ImageGallery from "./ImageGallery";
+import Reviews from "@/components/Reviews";
+import { reviewsFor } from "@/lib/reviews";
 
 export const dynamic = "force-dynamic";
 
@@ -165,6 +167,8 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      <Reviews reviews={reviewsFor(handle)} />
     </div>
   );
 }

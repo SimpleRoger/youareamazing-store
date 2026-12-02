@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { getAllProducts } from "@/lib/shopify";
 import CollectionPage from "@/components/CollectionPage";
+import Reviews from "@/components/Reviews";
+import { HOMEPAGE_REVIEWS } from "@/lib/reviews";
 
 export const dynamic = "force-dynamic";
 
@@ -25,8 +27,13 @@ export default async function HomePage() {
     );
   }
   return (
-    <Suspense>
-      <CollectionPage products={visible} />
-    </Suspense>
+    <>
+      <Suspense>
+        <CollectionPage products={visible} />
+      </Suspense>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <Reviews reviews={HOMEPAGE_REVIEWS} title="What people say" showProduct />
+      </div>
+    </>
   );
 }
