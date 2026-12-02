@@ -30,7 +30,18 @@ export default function Reviews({ reviews, title = "Reviews", showProduct = fals
                 : <span className="text-[11px] uppercase tracking-widest text-gray-500">{r.product}</span>
             )}
             <p className="text-sm text-gray-800 leading-relaxed">“{r.text}”</p>
-            <p className="text-xs text-gray-400 mt-auto">{r.author} · {r.date}</p>
+            <div className="flex items-center gap-2.5 mt-auto">
+              <span
+                aria-hidden
+                className="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-xs font-semibold uppercase shrink-0"
+              >
+                {r.author.match(/[a-z]/i)?.[0] ?? "?"}
+              </span>
+              <span className="text-xs leading-tight">
+                <span className="block text-black font-medium">{r.author}</span>
+                <span className="block text-gray-400">{r.date}</span>
+              </span>
+            </div>
           </li>
         ))}
       </ul>
