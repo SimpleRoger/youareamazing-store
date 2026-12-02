@@ -10,8 +10,8 @@ const HIDDEN_HANDLES = ["live-love-pyjammas"];
 const CATEGORY_MAP: Record<string, string[]> = {
   "tops": ["be-yourself-tee","you-are-amazing-tee","you-are-amazing-tg","south-park-tee","for-you","love-my-ex","china-shirt","face-it","be-happy-have-fun-tee","want-u","lets-link","life-is-beautiful-polo"],
   "tops-tees": ["be-yourself-tee","you-are-amazing-tee","you-are-amazing-tg","south-park-tee","for-you","love-my-ex","china-shirt","face-it","be-happy-have-fun-tee","want-u","lets-link","life-is-beautiful-polo"],
-  "hoodies": ["punk-fur-zip-up","handdrawn-zip-up","soul-mate-fur-zip-up","lily-chou-chou-zip-up","be-happy-have-fun-zip-up","untitled-dec14_21-11","love-fur-zip-up"],
-  "outerwear": ["punk-fur-zip-up","handdrawn-zip-up","soul-mate-fur-zip-up","lily-chou-chou-zip-up","be-happy-have-fun-zip-up","untitled-dec14_21-11","love-fur-zip-up"],
+  "hoodies": ["i-heart-zip-up","punk-fur-zip-up","handdrawn-zip-up","soul-mate-fur-zip-up","lily-chou-chou-zip-up","be-happy-have-fun-zip-up","untitled-dec14_21-11","love-fur-zip-up"],
+  "outerwear": ["i-heart-zip-up","punk-fur-zip-up","handdrawn-zip-up","soul-mate-fur-zip-up","lily-chou-chou-zip-up","be-happy-have-fun-zip-up","untitled-dec14_21-11","love-fur-zip-up"],
   "bottoms": ["baggy-jeans","skinny-jeans","china-pants","4you-pants-w-you-are-amazing-boxers"],
   "hats": ["you-are-amazing-nana-beanie","spinner-hat"],
   "bags": [],
