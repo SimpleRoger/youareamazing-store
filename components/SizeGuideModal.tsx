@@ -243,15 +243,19 @@ function OuterwearDiagram({ size, unit, hovered, setHovered }: DiagramProps) {
     <div className="relative select-none">
       <svg viewBox="0 0 300 290" className="w-full max-w-[280px] mx-auto" fill="none">
         {/* Hood (behind the neck) */}
-        <path d="M 118,42 C 104,2 196,2 182,42 Z"
-          stroke="#ccc" strokeWidth="1.5" fill="#f0f0f0" />
-        <path d="M 132,38 C 128,14 172,14 168,38 C 160,46 140,46 132,38 Z"
-          stroke="#ddd" strokeWidth="1" fill="white" />
+        <path d="M 104,58 C 92,-4 208,-4 196,58 Z"
+          stroke="#bbb" strokeWidth="1.5" fill="#ececec" />
         {/* Zip-up hoodie body with long sleeves */}
         <path d="M 124,36 L 82,58 L 40,92 L 16,240 L 46,247 L 62,138 L 62,262 L 238,262 L 238,138 L 254,247 L 284,240 L 260,92 L 218,58 L 176,36 C 166,46 134,46 124,36 Z"
           stroke="#ccc" strokeWidth="1.5" fill="white" />
+        {/* Hood opening (face) and drawstrings, drawn over the body */}
+        <path d="M 124,50 C 116,8 184,8 176,50 C 166,62 134,62 124,50 Z"
+          stroke="#bbb" strokeWidth="1.5" fill="white" />
+        <path d="M 138,58 L 136,92 M 162,58 L 164,92" stroke="#bbb" strokeWidth="1.2" strokeLinecap="round" />
+        <circle cx="136" cy="94" r="2" fill="#bbb" />
+        <circle cx="164" cy="94" r="2" fill="#bbb" />
         {/* Center zip */}
-        <line x1="150" y1="44" x2="150" y2="262" stroke="#d6d6d6" strokeWidth="1" strokeDasharray="4 3" />
+        <line x1="150" y1="60" x2="150" y2="262" stroke="#d6d6d6" strokeWidth="1" strokeDasharray="4 3" />
         {/* Rib cuffs and hem */}
         <line x1="18" y1="228" x2="48" y2="235" stroke="#ddd" strokeWidth="1" />
         <line x1="282" y1="228" x2="252" y2="235" stroke="#ddd" strokeWidth="1" />
