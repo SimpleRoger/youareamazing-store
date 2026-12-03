@@ -242,24 +242,29 @@ function OuterwearDiagram({ size, unit, hovered, setHovered }: DiagramProps) {
   return (
     <div className="relative select-none">
       <svg viewBox="0 0 300 290" className="w-full max-w-[280px] mx-auto" fill="none">
-        {/* Hood */}
-        <path d="M 112,24 Q 150,4 188,24 Q 168,42 132,42 Q 120,42 112,24 Z"
+        {/* Hood (behind the neck) */}
+        <path d="M 118,42 C 104,2 196,2 182,42 Z"
           stroke="#ccc" strokeWidth="1.5" fill="#f0f0f0" />
-        {/* Jacket body with dropped shoulders and cuffs */}
-        <path d="M 112,24 C 96,28 84,44 82,65 L 28,80 L 8,142 L 50,154 L 58,110 L 58,262 L 242,262 L 242,110 L 250,154 L 292,142 L 272,80 L 218,65 C 216,44 204,28 188,24 Q 168,42 132,42 Q 120,42 112,24 Z"
+        <path d="M 132,38 C 128,14 172,14 168,38 C 160,46 140,46 132,38 Z"
+          stroke="#ddd" strokeWidth="1" fill="white" />
+        {/* Zip-up hoodie body with long sleeves */}
+        <path d="M 124,36 L 82,58 L 40,92 L 16,240 L 46,247 L 62,138 L 62,262 L 238,262 L 238,138 L 254,247 L 284,240 L 260,92 L 218,58 L 176,36 C 166,46 134,46 124,36 Z"
           stroke="#ccc" strokeWidth="1.5" fill="white" />
-        {/* Center zip line */}
-        <line x1="150" y1="42" x2="150" y2="262" stroke="#e0e0e0" strokeWidth="1" strokeDasharray="4 3" />
-        {/* Cuff lines — left sleeve */}
-        <line x1="8" y1="142" x2="50" y2="154" stroke="#ddd" strokeWidth="1" />
-        {/* Cuff lines — right sleeve */}
-        <line x1="250" y1="154" x2="292" y2="142" stroke="#ddd" strokeWidth="1" />
+        {/* Center zip */}
+        <line x1="150" y1="44" x2="150" y2="262" stroke="#d6d6d6" strokeWidth="1" strokeDasharray="4 3" />
+        {/* Rib cuffs and hem */}
+        <line x1="18" y1="228" x2="48" y2="235" stroke="#ddd" strokeWidth="1" />
+        <line x1="282" y1="228" x2="252" y2="235" stroke="#ddd" strokeWidth="1" />
+        <line x1="62" y1="248" x2="238" y2="248" stroke="#ddd" strokeWidth="1" />
+        {/* Pockets */}
+        <path d="M 78,196 L 92,238" stroke="#ddd" strokeWidth="1" />
+        <path d="M 222,196 L 208,238" stroke="#ddd" strokeWidth="1" />
 
         {/* SHOULDER */}
         <g className="cursor-pointer" onMouseEnter={() => setHovered("shoulder")} onMouseLeave={() => setHovered(null)}>
-          <line x1="82" y1="65" x2="218" y2="65" stroke={col("shoulder")} strokeWidth={w("shoulder")} markerEnd="url(#arro)" markerStart="url(#arro)" />
-          <rect x="105" y="53" width="90" height="16" fill="white" />
-          <text x="150" y="64" textAnchor="middle" fontSize="9" fill={col("shoulder")} fontFamily="sans-serif" fontWeight={hovered==="shoulder" ? "600" : "400"}>
+          <line x1="82" y1="58" x2="218" y2="58" stroke={col("shoulder")} strokeWidth={w("shoulder")} markerEnd="url(#arro)" markerStart="url(#arro)" />
+          <rect x="105" y="66" width="90" height="16" fill="white" />
+          <text x="150" y="77" textAnchor="middle" fontSize="9" fill={col("shoulder")} fontFamily="sans-serif" fontWeight={hovered==="shoulder" ? "600" : "400"}>
             SHOULDER {hovered==="shoulder" ? `· ${fmt(m.shoulder)}` : "?"}
           </text>
         </g>
@@ -275,18 +280,18 @@ function OuterwearDiagram({ size, unit, hovered, setHovered }: DiagramProps) {
 
         {/* LENGTH */}
         <g className="cursor-pointer" onMouseEnter={() => setHovered("length")} onMouseLeave={() => setHovered(null)}>
-          <line x1="28" y1="80" x2="28" y2="262" stroke={col("length")} strokeWidth={w("length")} markerEnd="url(#arro)" markerStart="url(#arro)" />
-          <rect x="0" y="158" width="56" height="16" fill="white" />
-          <text x="28" y="169" textAnchor="middle" fontSize="9" fill={col("length")} fontFamily="sans-serif" fontWeight={hovered==="length" ? "600" : "400"}>
+          <line x1="110" y1="58" x2="110" y2="262" stroke={col("length")} strokeWidth={w("length")} markerEnd="url(#arro)" markerStart="url(#arro)" />
+          <rect x="82" y="196" width="56" height="16" fill="white" />
+          <text x="110" y="207" textAnchor="middle" fontSize="9" fill={col("length")} fontFamily="sans-serif" fontWeight={hovered==="length" ? "600" : "400"}>
             {hovered==="length" ? fmt(m.length) : "LENGTH ?"}
           </text>
         </g>
 
         {/* SLEEVE */}
         <g className="cursor-pointer" onMouseEnter={() => setHovered("sleeve")} onMouseLeave={() => setHovered(null)}>
-          <line x1="218" y1="65" x2="272" y2="80" stroke={col("sleeve")} strokeWidth={w("sleeve")} markerEnd="url(#arro)" markerStart="url(#arro)" />
-          <rect x="234" y="60" width="56" height="16" fill="white" />
-          <text x="262" y="71" textAnchor="middle" fontSize="9" fill={col("sleeve")} fontFamily="sans-serif" fontWeight={hovered==="sleeve" ? "600" : "400"}>
+          <line x1="224" y1="52" x2="292" y2="236" stroke={col("sleeve")} strokeWidth={w("sleeve")} markerEnd="url(#arro)" markerStart="url(#arro)" />
+          <rect x="240" y="120" width="56" height="16" fill="white" />
+          <text x="268" y="131" textAnchor="middle" fontSize="9" fill={col("sleeve")} fontFamily="sans-serif" fontWeight={hovered==="sleeve" ? "600" : "400"}>
             {hovered==="sleeve" ? fmt(m.sleeve) : "SLEEVE ?"}
           </text>
         </g>
