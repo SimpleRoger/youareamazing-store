@@ -25,7 +25,7 @@ function shippingLabel(country: string | null) {
 }
 
 const MULTIBUY_MESSAGES: Message[] = MULTIBUY_TIERS.map((t, i) => ({
-  text: `${t.minItems}${i === MULTIBUY_TIERS.length - 1 ? "+" : ""} items = ${t.percentOff}% off`,
+  text: `Buy ${t.minItems}${i === MULTIBUY_TIERS.length - 1 ? "+" : ""} = ${t.percentOff}% off`,
 }));
 
 const EXTRA_MESSAGES: Message[] = [
@@ -64,13 +64,22 @@ export default function AnnouncementBar() {
   );
 
   return (
-    <div
-      className="bg-black text-white text-[10px] text-center py-2 px-4 tracking-widest uppercase whitespace-nowrap overflow-hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      aria-live="polite"
-    >
-      {msg.href ? <Link href={msg.href} className="hover:underline underline-offset-2">{content}</Link> : content}
+    <div className="bg-black text-white text-[10px] text-center py-2 px-4 tracking-widest uppercase whitespace-nowrap overflow-hidden">
+      {/* Desktop has room for shipping + every multibuy deal at once. */}
+      <div className="hidden md:flex justify-center gap-6">
+        {main.map((m, i) => (
+          <span key={m.text}>{i > 0 && <span className="mr-6 opacity-50">·</span>}{m.text}</span>
+        ))}
+      </div>
+      {/* Mobile rotates through them one at a time. */}
+      <div
+        className="md:hidden"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        aria-live="polite"
+      >
+        {msg.href ? <Link href={msg.href} className="hover:underline underline-offset-2">{content}</Link> : content}
+      </div>
     </div>
   );
 }
